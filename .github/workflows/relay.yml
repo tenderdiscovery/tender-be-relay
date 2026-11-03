@@ -1,0 +1,61 @@
+name: Belgium (publicprocurement.be) relay
+
+# Runs fetch_publicprocurement_be.py on GitHub's own infrastructure (unaffected
+# by the Strato->publicprocurement.be network block confirmed 2026-11-03) and
+# commits the result as latest_be.json. run_daily_digest.py on the production
+# server reads that file back via a plain HTTPS GET to
+# raw.githubusercontent.com - same pattern already used for
+# oeffentlichevergabe.de (tenderdiscovery/tender-oev-relay).
+#
+# NOTE on dedup freshness: ted_shaped_final_snapshot.json committed alongside
+# this workflow is a ONE-TIME snapshot of the real master dataset, taken
+# 2026-11-03. It will go stale over time and this workflow does NOT refresh
+# it automatically - that's fine and intentional (same accepted limitation as
+# the oev relay, see run_daily_digest.py's own comment on
+# GITHUB_OEV_RELAY_URL): the real, current, authoritative dedup against the
+# live master happens centrally in run_daily_digest.py's own
+# existing_ids/looks_like_duplicate_of_master() check AFTER reading this
+# relay's output - so a stale snapshot here only means a few already-known
+# records get needlessly re-reported to this workflow's own output file, not
+# that anything wrong reaches the real master dataset or the user.
+
+on:
+  schedule:
+    # 05:00 UTC daily - once is enough given this source's own sparse hit
+    # rate (measured: ~1 genuine hit per 30 days), and it runs before the
+    # production server's own first daily cron pass (06:00 local time,
+    # see run_and_publish.sh). Runs in LOCAL time in the cron sense cannot
+    # be expressed on GitHub Actions (UTC only) - adjust manually across
+    # DST changes if exact ordering ever matters (it currently doesn't -
+    # the relay just needs to have run AT SOME POINT before being read,
+    # not on an exact schedule).
+    - cron: "0 5 * * *"
+  workflow_dispatch: {}  # manual "Run workflow" button for on-demand testing
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run fetch_publicprocurement_be.py
+        run: |
+          python3 fetch_publicprocurement_be.py \
+            --days 365 \
+            --out latest_be.json \
+            --dataset ted_shaped_final_snapshot.json
+
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add latest_be.json
+          git diff --quiet --cached || git commit -m "Update latest_be.json ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git push
