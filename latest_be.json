@@ -1,40 +1,5 @@
 [
   {
-    "publicationNumber": "BE-RIZIV ICT IDENTITY AND ACCESS MANAGEMENT_pub01",
-    "title": "RFI IDENTITY AND ACCESS MANAGEMENT",
-    "buyerName": "Rijksinstituut voor Ziekte - en Invaliditeitsverzekering",
-    "country": "BEL",
-    "publicationDate": "2025-11-19",
-    "deadline": "2025-12-15",
-    "noticeType": "pin-be",
-    "procedureType": null,
-    "cpvCodes": [
-      "72000000"
-    ],
-    "estimatedValue": null,
-    "currency": null,
-    "description": "Het Rijksinstituut voor Ziekte- en Invaliditeitsverzekering (RIZIV/INAMI/NIHDI) wenst een moderne, schaalbare Identity & Access Management (IAM) oplossing te selecteren ter vervanging van de huidige Quest One Identity Manager. De nieuwe oplossing moet de unieke organisatiestructuur en werkprocessen van het Instituut ondersteunen, integreren met bestaande bronsystemen (zoals HR, toegangsbeheer, low-code platformen, asset management/CMDB) en volledig voldoen aan de GDPR- en NIS 2-regelgeving. Het project omvat:  Ondersteuning van Joiner, Mover, Leaver-processen (JML) Geautomatiseerde provisioning en deprovisioning van gebruikersaccounts Rolgebaseerde toegangscontrole (RBAC) met gedelegeerd beheer door ICT-coördinatoren per business unit Integratie met HR, Active Directory, e-mailnotificaties en asset management Meertalige gebruikersportaal (NL/FR/DE/EN) Uitgebreide audit, logging en compliance-rapportage Migratie van bestaande rollen en gebruikers vóór het einde van het huidige contract (november 2026) Flexibele implementatie (on-premises, cloud of hybride) met gegevensresidentie in de EU  Dit Request for Information (RFI) heeft een informatief en niet-bindend karakter en dient om de markt te consulteren en de definitieve specificaties verder te verfijnen.",
-    "originalUrl": "https://www.publicprocurement.be/bda?terms=RIZIV%20ICT%20IDENTITY%20AND%20ACCESS%20MANAGEMENT_pub01",
-    "lotName": "RIZIV ICT IDENTITY AND ACCESS MANAGEMENT - 1",
-    "awardedTo": null,
-    "documentsUrl": null,
-    "contractDurationMonths": null,
-    "buyerEmail": null,
-    "buyerLegalType": null,
-    "buyerActivity": null,
-    "contractFolderId": "ae212e3a-f7f9-4ce2-9470-0a421c3d4778",
-    "internalId": "RIZIV ICT IDENTITY AND ACCESS MANAGEMENT",
-    "procedureCode": null,
-    "accelerated": null,
-    "performanceLocation": {
-      "nuts": "BE100",
-      "country": "BEL"
-    },
-    "source": "publicprocurement.be",
-    "correctionKey": "ae212e3a-f7f9-4ce2-9470-0a421c3d4778",
-    "isCorrectionHint": false
-  },
-  {
     "publicationNumber": "BE-DP-A-C00920_pub01",
     "title": "Unified Vulnerability & exposure management tool: Levering, implementatie, configuratie, ondersteuning en onderhoud geïntegreerd kwetsbaarheidsbeheerplatform",
     "buyerName": "AG Digipolis Antwerpen",
