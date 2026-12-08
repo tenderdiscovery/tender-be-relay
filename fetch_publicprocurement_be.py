@@ -398,7 +398,7 @@ KEYWORDS = [
     "DriveLock", "idgard", "BitLocker", "Sealed Cloud", "HYPERSECURE",
     "Endpoint Security", "Datenräume", "Wechseldatenträger",
     "virtueller Datenraum", "Festplattenverschlüsselung", "IGEL", "IGEL OS",
-    "Managed File Transfer", "ESET Endpoint", "SIEM/SOC", "File Share",
+    "Managed File Transfer", "Enterprise File Sync and Share", "ESET Endpoint", "SIEM/SOC", "File Share",
     "Virtual Data Room", "Removable Media Control", "Full Disk Encryption",
     "Secure File Transfer", "Secure File Exchange", "Application Control",
     "BitLocker Management", "USB Control", "USB-Kontrolle",
@@ -437,12 +437,61 @@ KEYWORDS = [
     "eindpuntbeveiliging", "applicatiecontrole", "datasoevereiniteit",
     "digitale soevereiniteit", "dataresidentie", "gereguleerde sector",
     "versleuteling van USB-sticks",
+    # Task #93 (2026-12-02): Wettbewerber-Produktnamen aus dem Frontend-
+    # Scoring-Profil "Wettbewerber" (keyword_api.php) ergaenzt - bisher
+    # fetch-seitig komplett ungefiltert, d.h. eine Ausschreibung, die NUR
+    # einen Konkurrenzbegriff (z.B. "Ivanti") und keinen unserer eigenen
+    # DriveLock/idgard-Begriffe enthaelt, wurde nie abgeholt und konnte vom
+    # Scoring-Profil deshalb auch nie markiert werden (konkret beobachtet:
+    # TED-Notiz 730151-2026, Koeln, Ivanti-Rahmenvertrag). ACHTUNG: "Box",
+    # "SharePoint", "OneDrive", "Dropbox", "Nextcloud", "ownCloud" sind auch
+    # mit Wortgrenzen (\b) als Allgemeinbegriffe riskanter als die anderen,
+    # eindeutigen Produktnamen hier - noch nicht einzeln live gegen diese
+    # Quelle getestet, im Zweifel Treffer mit diesen Begriffen beim
+    # Review kritischer pruefen.
+    "Microsoft Intune", "Microsoft Defender",
+    "Sophos",
+    "Trellix",
+    "Ivanti",
+    "Lumension",
+    "Netwrix Endpoint Protector",
+    "CoSoSys",
+    "itWatch",
+    "Raynet",
+    "WinMagic",
+    "BitTruster",
+    "MagicSword",
+    "ThreatLocker",
+    "Proofpoint",
+    "Rapid7",
+    "FTAPI",
+    "DRACOON",
+    "OneDrive",
+    "ownCloud",
+    "Nextcloud",
+    "Citrix ShareFile",
+    "Tresorit",
 ]
 KEYWORD_PATTERN = re.compile(r"\b(?:" + "|".join(re.escape(k) for k in KEYWORDS) + r")\b", re.IGNORECASE)
 
 LANG_PRIORITY = ("NL", "FR", "DE", "EN")
 
-CORRECTION_SUFFIX_RE = re.compile(r"_pub0*(\d+)$")
+# Task #108 (2026-12-08, Nachtrag): live in Produktion wurde neben dem
+# dokumentierten "_pub0N"-Muster (z.B. "_pub02") auch "_pub_0"/"_pub_02" mit
+# einem ZUSAETZLICHEN Unterstrich zwischen "pub" und der Ziffer beobachtet -
+# an derselben zugrundeliegenden Ausschreibung (De Vlaamse Radio en
+# Televisieomroep, "Security awareness", referenceNumber
+# "2025/OO/620_pub02" vs. "2025/OO/620_pub_0"). Die urspruengliche Regex
+# (ohne "_?") hat dieses zweite Format GAR NICHT erkannt -> isCorrectionHint
+# blieb fuer solche Records False, same-source-Duplikaterkennung
+# (looks_like_duplicate_correction() in run_daily_digest.py, Task #108) griff
+# dadurch NICHT, looks_like_duplicate_of_master() ueberspringt Same-Source
+# bewusst (Sache von isCorrection/correctionOf) - ein "_pub_0N"-Record mit
+# N>1 haette also unentdeckt als neue, unabhaengige Ausschreibung
+# durchrutschen koennen. Optionaler Unterstrich ("_?") schliesst diese
+# Luecke, ohne das bewusst NICHT interpretierte, unsicherere bare
+# "_002"/"_003"-Muster (siehe Docstring "Known limitations") anzutasten.
+CORRECTION_SUFFIX_RE = re.compile(r"_pub_?0*(\d+)$")
 CPV_CODE_RE = re.compile(r"^(\d{8})")
 
 _token_cache = {"token": None, "exp": 0.0}
