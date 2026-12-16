@@ -568,41 +568,6 @@
     "isCorrectionHint": false
   },
   {
-    "publicationNumber": "BE-District09-G001062_pub02",
-    "title": "Applicatiebeheer Ivanti",
-    "buyerName": "District09",
-    "country": "BEL",
-    "publicationDate": "2025-12-16",
-    "deadline": null,
-    "noticeType": "can-be",
-    "procedureType": "S_NEG_W_CALL_24_81",
-    "cpvCodes": [
-      "72000000"
-    ],
-    "estimatedValue": null,
-    "currency": null,
-    "description": "District09 is op zoek naar een partner die onze Ivanti-applicatiebeheerders ondersteunt bij het dagelijkse beheer van onze Ivanti-omgevingen (ontwikkeling, acceptatie en productie).  ",
-    "originalUrl": "https://www.publicprocurement.be/bda?terms=District09-G001062_pub02",
-    "lotName": "Applicatiebeheer Ivanti",
-    "awardedTo": null,
-    "documentsUrl": null,
-    "contractDurationMonths": null,
-    "buyerEmail": null,
-    "buyerLegalType": null,
-    "buyerActivity": null,
-    "contractFolderId": "cca7af95-8072-46ac-8ff1-9f8f32585772",
-    "internalId": "District09-G001062",
-    "procedureCode": "S_NEG_W_CALL_24_81",
-    "accelerated": null,
-    "performanceLocation": {
-      "nuts": "BE234",
-      "country": "BEL"
-    },
-    "source": "publicprocurement.be",
-    "correctionKey": "cca7af95-8072-46ac-8ff1-9f8f32585772",
-    "isCorrectionHint": true
-  },
-  {
     "publicationNumber": "BE-PPP0QF-197/6008/PNSPP/010/2026_002",
     "title": "Renouvellement de licence de sécurité informatique : Sophos XDR - Server",
     "buyerName": "IMIO",
